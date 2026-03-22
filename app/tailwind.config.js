@@ -1,0 +1,158 @@
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  darkMode: ["class"],
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        border: "hsl(var(--border))",
+        input: "hsl(var(--input))",
+        ring: "hsl(var(--ring))",
+        background: "hsl(var(--background))",
+        foreground: "hsl(var(--foreground))",
+        primary: {
+          DEFAULT: "hsl(var(--primary))",
+          foreground: "hsl(var(--primary-foreground))",
+        },
+        secondary: {
+          DEFAULT: "hsl(var(--secondary))",
+          foreground: "hsl(var(--secondary-foreground))",
+        },
+        destructive: {
+          DEFAULT: "hsl(var(--destructive) / <alpha-value>)",
+          foreground: "hsl(var(--destructive-foreground) / <alpha-value>)",
+        },
+        muted: {
+          DEFAULT: "hsl(var(--muted))",
+          foreground: "hsl(var(--muted-foreground))",
+        },
+        accent: {
+          DEFAULT: "hsl(var(--accent))",
+          foreground: "hsl(var(--accent-foreground))",
+        },
+        popover: {
+          DEFAULT: "hsl(var(--popover))",
+          foreground: "hsl(var(--popover-foreground))",
+        },
+        card: {
+          DEFAULT: "hsl(var(--card))",
+          foreground: "hsl(var(--card-foreground))",
+        },
+        sidebar: {
+          DEFAULT: "hsl(var(--sidebar-background))",
+          foreground: "hsl(var(--sidebar-foreground))",
+          primary: "hsl(var(--sidebar-primary))",
+          "primary-foreground": "hsl(var(--sidebar-primary-foreground))",
+          accent: "hsl(var(--sidebar-accent))",
+          "accent-foreground": "hsl(var(--sidebar-accent-foreground))",
+          border: "hsl(var(--sidebar-border))",
+          ring: "hsl(var(--sidebar-ring))",
+        },
+        // Corcovado Foundation Brand Colors
+        forest: {
+          50: '#f2f7f4',
+          100: '#e0ebe3',
+          200: '#c2d6c8',
+          300: '#96b8a1',
+          400: '#639374',
+          500: '#417554',
+          600: '#2f5c40',
+          700: '#264a34',
+          800: '#1f3b2b',
+          900: '#173528',
+          950: '#0d1f16',
+        },
+        sand: {
+          50: '#fbf9f5',
+          100: '#f5f0e6',
+          200: '#ebe0cc',
+          300: '#dcc8a8',
+          400: '#c9a87e',
+          500: '#b88b5e',
+          600: '#a07048',
+          700: '#855a3b',
+          800: '#6d4a34',
+          900: '#593d2d',
+          950: '#311f16',
+        },
+        olive: {
+          50: '#f6f6ee',
+          100: '#e9ebd6',
+          200: '#d5d8b1',
+          300: '#b9be84',
+          400: '#9ea360',
+          500: '#818744',
+          600: '#636a33',
+          700: '#4c522a',
+          800: '#3d4125',
+          900: '#343821',
+          950: '#1a1e0f',
+        },
+        earth: {
+          50: '#f7f5f2',
+          100: '#ece6de',
+          200: '#d9ccbc',
+          300: '#c0aa93',
+          400: '#a6886d',
+          500: '#966d50',
+          600: '#7d5640',
+          700: '#654335',
+          800: '#55382f',
+          900: '#4a3029',
+          950: '#271815',
+        },
+      },
+      fontFamily: {
+        'serif': ['Playfair Display', 'Georgia', 'serif'],
+        'sans': ['Inter', 'system-ui', 'sans-serif'],
+      },
+      borderRadius: {
+        xl: "calc(var(--radius) + 4px)",
+        lg: "var(--radius)",
+        md: "calc(var(--radius) - 2px)",
+        sm: "calc(var(--radius) - 4px)",
+        xs: "calc(var(--radius) - 6px)",
+      },
+      boxShadow: {
+        xs: "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+        'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.08)',
+        'elevated': '0 8px 30px -4px rgba(0, 0, 0, 0.12)',
+        'card': '0 2px 12px rgba(0, 0, 0, 0.06)',
+      },
+      keyframes: {
+        "accordion-down": {
+          from: { height: "0" },
+          to: { height: "var(--radix-accordion-content-height)" },
+        },
+        "accordion-up": {
+          from: { height: "var(--radix-accordion-content-height)" },
+          to: { height: "0" },
+        },
+        "caret-blink": {
+          "0%,70%,100%": { opacity: "1" },
+          "20%,50%": { opacity: "0" },
+        },
+        "fade-in": {
+          from: { opacity: "0", transform: "translateY(10px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
+        "slide-up": {
+          from: { opacity: "0", transform: "translateY(20px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
+        "count-up": {
+          from: { opacity: "0" },
+          to: { opacity: "1" },
+        },
+      },
+      animation: {
+        "accordion-down": "accordion-down 0.2s ease-out",
+        "accordion-up": "accordion-up 0.2s ease-out",
+        "caret-blink": "caret-blink 1.25s ease-out infinite",
+        "fade-in": "fade-in 0.5s ease-out forwards",
+        "slide-up": "slide-up 0.6s ease-out forwards",
+      },
+    },
+  },
+  plugins: [require("tailwindcss-animate")],
+}
